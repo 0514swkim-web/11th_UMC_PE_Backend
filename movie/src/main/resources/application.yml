@@ -1,17 +1,15 @@
+# 공통 설정: 로컬·운영 어디서 실행해도 똑같은 값만 둠
 spring:
   application:
     name: "umc-movie"
-  datasource:
-    url: jdbc:mysql://localhost:3306/umc_movie
-    username: root
-    # IntelliJ 실행 구성 → 환경 변수에 DB_PASSWORD=본인비밀번호 등록
-    password: ${DB_PASSWORD}
+  profiles:
+    default: local # SPRING_PROFILES_ACTIVE를 안 정하면 local 파일을 읽음
   jpa:
     hibernate:
-      ddl-auto: validate
+      ddl-auto: validate # 앱이 테이블을 만들거나 바꾸지 않고, 엔티티와 맞는지 확인만 함
     open-in-view: false
 
-# 실행 구성 → 환경 변수에 JWT_SECRET(32자 이상), JWT_ACCESS_EXPIRATION(초) 등록
+# JWT_SECRET(32자 이상)은 실행 환경 변수로만 전달. 코드에 직접 쓰지 않음
 jwt:
-  secret: ${JWT_SECRET} # 토큰 서명용 비밀키. 코드에 직접 쓰지 않음
-  access-expiration: ${JWT_ACCESS_EXPIRATION} # 토큰 유효시간(초), 3600 = 1시간
+  secret: ${JWT_SECRET} # 토큰 서명용 비밀키
+  access-expiration: ${JWT_ACCESS_EXPIRATION:3600} # 토큰 유효시간(초), 3600 = 1시간
