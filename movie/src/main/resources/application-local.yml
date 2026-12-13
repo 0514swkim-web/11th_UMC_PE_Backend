@@ -1,0 +1,11 @@
+# 로컬(내 컴퓨터) 전용 설정
+# IntelliJ 실행 구성 → 환경 변수에 DB_PASSWORD=본인비밀번호 등록
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/umc_movie
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD}
+
+app:
+  cors:
+    allowed-origins: http://localhost:5173 # 프론트 개발 서버
